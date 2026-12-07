@@ -24,7 +24,6 @@ int wood = 0, stone = 0, berries = 0;
 int dayCount = 1;
 int timeTicks = 0; // 0-1799 = Day (30s), 1800-3599 = Night (30s)
 bool isNight = false;
-int actionCooldown = 0;
 char statusMsg[42] = "D-Pad: Move | A: Gather | Tap: Craft";
 
 // Helper to draw a solid rectangle on the top 16-bit bitmap screen
@@ -66,7 +65,6 @@ void placeCampfire() {
             return;
         }
     }
-    // Overwrite first node if full
     nodes[0].type = NODE_FIRE;
     nodes[0].x = px;
     nodes[0].y = py - 14;
@@ -104,19 +102,19 @@ void drawBottomUI() {
     printf("\x1b[5;1HWood: %2d   Stone: %2d   Berries: %2d", wood, stone, berries);
     printf("\x1b[7;1H> %s", statusMsg);
 
-    // Touchscreen Button 1 (Y: rows 10-14 -> pixels 80-118)
+    // Touchscreen Button 1
     printf("\x1b[10;1H+------------------------------+");
     printf("\x1b[11;1H| [TAP] CRAFT CAMPFIRE         |");
     printf("\x1b[12;1H| Cost: 3 Wood + 2 Stone       |");
     printf("\x1b[13;1H+------------------------------+");
 
-    // Touchscreen Button 2 (Y: rows 15-19 -> pixels 120-158)
+    // Touchscreen Button 2
     printf("\x1b[15;1H+------------------------------+");
     printf("\x1b[16;1H| [TAP] EAT BERRY (+25 Hunger) |");
     printf("\x1b[17;1H| Cost: 1 Berry                |");
     printf("\x1b[18;1H+------------------------------+");
 
-    // Touchscreen Button 3 (Y: rows 20-23 -> pixels 160-188)
+    // Touchscreen Button 3
     printf("\x1b[20;1H+------------------------------+");
     printf("\x1b[21;1H| [TAP] FORAGE / RESPAWN NODES |");
     printf("\x1b[22;1H+------------------------------+");
@@ -135,7 +133,7 @@ int main(void) {
     spawnWorld();
     touchPosition touch;
 
-    while (pmMainLoop()) {
+    while (1) {
         scanKeys();
         u32 held = keysHeld();
         u32 down = keysDown();
@@ -247,15 +245,14 @@ int main(void) {
                 drawRect(fb, nodes[i].x + 4, nodes[i].y + 5, 2, 2, RGB15(31, 4, 4));
                 drawRect(fb, nodes[i].x + 8, nodes[i].y + 7, 2, 2, RGB15(31, 4, 4));
             } else if (nodes[i].type == NODE_FIRE) {
-                // Warm glow ring + flame
                 drawRect(fb, nodes[i].x - 6, nodes[i].y - 6, 22, 22, RGB15(18, 10, 2));
                 drawRect(fb, nodes[i].x + 2, nodes[i].y + 2, 6, 6, RGB15(31, 24, 2));
             }
         }
 
         // Draw Survivor
-        drawRect(fb, px, py, 10, 10, RGB15(28, 22, 16)); // Head/skin
-        drawRect(fb, px + 1, py + 5, 8, 5, RGB15(4, 14, 28)); // Tunic
+        drawRect(fb, px, py, 10, 10, RGB15(28, 22, 16));
+        drawRect(fb, px + 1, py + 5, 8, 5, RGB15(4, 14, 28));
 
         if (timeTicks % 6 == 0) {
             drawBottomUI();
