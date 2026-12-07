@@ -1,0 +1,23 @@
+name: Build NDS ROM
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: skylyrac/blocksds:slim-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile NDS ROM
+        run: make
+
+      - name: Upload ds_survival.nds
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds_survival-rom
+          path: ds_survival.nds
