@@ -1,5 +1,5 @@
-BLOCKSDS	?= /opt/blocksds/core
 WONDERFUL_TOOLCHAIN ?= /opt/wonderful
+BLOCKSDS ?= $(WONDERFUL_TOOLCHAIN)/thirdparty/blocksds/core
 ARM_NONE_EABI_PATH ?= $(WONDERFUL_TOOLCHAIN)/toolchain/gcc-arm-none-eabi/bin/
 
 NAME		:= ds_survival
