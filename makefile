@@ -24,7 +24,7 @@ CFLAGS		:= $(ARCH) $(WARNFLAGS) -O2 -ffunction-sections -fdata-sections \
 LDFLAGS		:= $(ARCH) $(LIBDIRSFLAGS) -Wl,--gc-sections \
 		   -specs=$(BLOCKSDS)/sys/crts/ds_arm9.specs
 
-LIBS		:= -lnds9
+LIBS		:= -Wl,--start-group -lnds9 -lc -Wl,--end-group
 
 BUILDDIR	:= build
 ELF		:= $(BUILDDIR)/$(NAME).elf
